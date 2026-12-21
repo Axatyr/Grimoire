@@ -19,7 +19,7 @@ Entry point: `frontend/src/main.tsx` → `App.tsx`. Built with React 19.3, Vite 
   - `CharactersTab.tsx` (PCs & NPCs)
   - `MonstersTab.tsx` (bestiary)
   - `InventoryTab.tsx` (items, DM stash, party transfers, `loot_updated` sync)
-  - `LocationsTab.tsx` (hierarchical atlas)
+  - `LocationsTab.tsx` (hierarchical atlas with stacked expandable detail cards + back navigation, clickable parent/children, POIs, custom properties, and expandable direct Character/Monster/Item/Quest links)
   - `QuestsTab.tsx` (quests)
   - `StoryTree.tsx` (visual branching story graph)
   - `EventsTab.tsx` (campaign timeline events, visibility, live share)

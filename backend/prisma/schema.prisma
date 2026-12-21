@@ -188,10 +188,22 @@ model Location {
   deletedAt         DateTime?
 
   campaign          Campaign    @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  parent            Location?   @relation("LocationHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
-  children          Location[]  @relation("LocationHierarchy")
-  characters        Character[] @relation("LocationCharacters")
+  parent            Location?            @relation("LocationHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children          Location[]           @relation("LocationHierarchy")
+  characters        Character[]          @relation("LocationCharacters")
   quests            Quest[]
+  entityLinks       LocationEntityLink[]
+}
+
+model LocationEntityLink {
+  id         String   @id @default(uuid())
+  locationId String
+  entityType String   // CHARACTER, MONSTER, ITEM
+  entityId   String
+
+  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@unique([locationId, entityType, entityId])
 }
 
 model Quest {

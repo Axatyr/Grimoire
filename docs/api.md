@@ -45,11 +45,11 @@ Except where noted as **Public**, every endpoint requires `Authorization: Bearer
 - `POST /api/items/:id/transfer` (Zod) — Transfer to `targetCharacterId` (or `null` to unassign).
 
 ## Locations (`/api/locations`)
-- `GET /api/locations?campaignId=` — List hierarchical locations.
-- `POST /api/locations` (Zod) — Create location.
-- `GET /api/locations/:id` — Get by ID.
-- `PUT /api/locations/:id` — Update.
-- `DELETE /api/locations/:id` — Soft-delete (unlinks children).
+- `GET /api/locations?campaignId=` — List hierarchical locations with hydrated `linkedCharacters`, `linkedMonsters`, `linkedItems`, `characters` (merged & deduped), `quests`, and `entityLinks`.
+- `POST /api/locations` (Zod) — Create location (`pointsOfInterest`, `customProperties`, optional `links: [{ entityType: 'CHARACTER' | 'MONSTER' | 'ITEM', entityId }]`).
+- `GET /api/locations/:id` — Get full hydrated location details (including `parent`, `children`, `quests`, linked entities).
+- `PUT /api/locations/:id` — Update location and optionally replace `links` (validates `parentId !== id`).
+- `DELETE /api/locations/:id` — Soft-delete (unlinks children, returns `unlinkedCount`).
 
 ## Quests (`/api/quests`)
 - `GET /api/quests?campaignId=` — List quests.

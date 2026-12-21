@@ -25,7 +25,8 @@ Most domain models use UUID primary keys, `campaignId` (cascading FK to `Campaig
 | `Character` | PCs & NPCs (`isNpc`) | `userId?`, `locationId?`, `secrets?`, `stats Json?`, `customProperties Json?`, `visibility` (default `PUBLIC_PLAYERS`) |
 | `Monster` | Bestiary entries | `cr?`, `type?`, `hp`, `ac`, `stats Json?`, `actions Json?`, `customProperties Json?`, `visibility` (default `PRIVATE_MASTER`) |
 | `Item` | Inventory & loot | `lootGroup?`, `assignedCharacterId?` → `Character`, `properties Json?`, `customProperties Json?`, `visibility` |
-| `Location` | Hierarchical atlas | Self-relation `parentId?` → `Location` (`onDelete: SetNull`), `pointsOfInterest Json?`, `mapImageUrl?` |
+| `Location` | Hierarchical atlas | Self-relation `parentId?` → `Location` (`onDelete: SetNull`), `pointsOfInterest Json?`, `mapImageUrl?`, `entityLinks` |
+| `LocationEntityLink` | Location → entity direct ref | `locationId`, `entityType` (`CHARACTER`, `MONSTER`, `ITEM`), `entityId` (`@@unique([locationId, entityType, entityId])`) — does not auto-sync with StoryPath |
 | `Quest` | Quests | `status` (`QuestStatus`), `rewards Json?`, `linkedNpcId?`, `linkedLocationId?` |
 | `Event` | Timeline events | `dateInGame?`, `realDate?`, `importance?`, `customProperties Json?` |
 | `StoryNode` | Story tree node | `status` (`StoryNodeStatus`), `positionX?`, `positionY?`, `outgoing`/`incoming` edges, `links` |
