@@ -26,6 +26,7 @@ Run from repo root using `--prefix`:
 5. **Visibility & DM secrets**: Never return `PRIVATE_MASTER` records or secret fields (`secrets`, `stats.dmNotes`, `customProperties[].isSecret === true`) to non-Master users. Reuse `sanitizeEntity` / `sanitizeList` from `backend/src/utils/sanitize.ts`.
 6. **Auth**: All API routers except `/api/auth/register`, `/api/auth/login`, and `/api/health` require `authenticate` middleware (Bearer JWT). Socket.IO verifies the same JWT in `io.use`.
 7. **Frontend API/Socket**: Use `apiFetch` (`frontend/src/services/api.ts`) and `getSocket` (`frontend/src/services/socket.ts`). Token is stored in `localStorage` under `grimoire_token`.
+8. **Keep docs in sync**: After any feature/schema/API/UI/dependency change, update only the affected doc files (`docs/api.md`, `docs/database.md`, `docs/frontend.md`, `docs/architecture.md`, and versions in `AGENTS.md`) before finishing.
 
 ## Progressive Disclosure (Read Only What You Need)
 - Architecture, auth, RBAC, ports, env vars: `docs/architecture.md`

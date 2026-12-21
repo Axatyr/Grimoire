@@ -34,6 +34,7 @@ Follow this sequence to keep schema, RBAC, secret sanitization, and UI aligned.
 3. Reuse `CustomPropertiesEditor` for dynamic key/value fields with `isSecret`.
 4. Wire real-time sync through `getSocket()` in `frontend/src/services/socket.ts` if needed.
 
-## Verify
+## Verify & Docs
 - Run `npm --prefix backend run build`
 - Run `npm --prefix frontend run build && npm --prefix frontend run lint`
+- Update the affected docs (`docs/database.md`, `docs/api.md`, `docs/frontend.md`).
