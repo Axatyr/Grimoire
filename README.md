@@ -90,3 +90,14 @@ docker compose up -d
 - **Proprietà Custom & Segretezza**: Proprietà dinamiche chiave-valore con flag `[🔒 DM]` per informazioni visibili solo al Master.
 - **Live Handout Broadcast**: Trasmissione istantanea su schermo di pergamene, mostri, quest e immagini a tutti i giocatori connessi via WebSocket.
 - **Atlante Gerarchico**: Mappe e luoghi con gestione intelligente e svincolo dei sotto-luoghi alla cancellazione.
+
+---
+
+## 📚 Documentazione e Guida per AI / Agenti
+
+- **[AGENTS.md](./AGENTS.md)** — Regole essenziali, comandi e invarianti sempre attivi per gli agenti AI.
+- **[docs/architecture.md](./docs/architecture.md)** — Struttura del repository, porte, variabili d'ambiente, auth, RBAC e sanitizzazione segreti.
+- **[docs/api.md](./docs/api.md)** — Riferimento compatto delle API REST ed eventi Socket.IO.
+- **[docs/database.md](./docs/database.md)** — Riepilogo schema Prisma 7 (enum, modelli, relazioni e soft delete).
+- **[docs/frontend.md](./docs/frontend.md)** — Contesti React, servizi, componenti e tab del frontend.
+- **`.agents/skills/`** — Runbook on-demand per agenti (`grimoire-add-entity`, `grimoire-prisma-migration`, `grimoire-verify`).
