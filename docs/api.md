@@ -74,6 +74,25 @@ Except where noted as **Public**, every endpoint requires `Authorization: Bearer
 - `PUT /api/notes/:id` — Update.
 - `DELETE /api/notes/:id` — Soft-delete.
 
+## Events (`/api/events`)
+- `GET /api/events?campaignId=` — List timeline events (filters `PRIVATE_MASTER` for non-masters).
+- `POST /api/events` (Zod) — Create event.
+- `GET /api/events/:id` — Get by ID.
+- `PUT /api/events/:id` — Update.
+- `DELETE /api/events/:id` — Soft-delete.
+
+## Logs (`/api/logs`)
+- `GET /api/logs?campaignId=` — List session logs.
+- `POST /api/logs` (Zod) — Create session log.
+- `GET /api/logs/:id` — Get by ID.
+- `PUT /api/logs/:id` — Update.
+- `DELETE /api/logs/:id` — Soft-delete.
+
+## Tags (`/api/tags`)
+- `GET /api/tags?campaignId=` — List campaign tags.
+- `POST /api/tags` (Zod) — Upsert tag (`campaignId`, `name`).
+- `DELETE /api/tags/:id` — Delete tag.
+
 ## Images (`/api/images`)
 - `GET /api/images?campaignId=` — List images.
 - `POST /api/images/upload` (`multipart/form-data`, field `image`) — Upload local image (max 10 MB).

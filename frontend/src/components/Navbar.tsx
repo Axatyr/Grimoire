@@ -10,6 +10,8 @@ import {
   Map,
   Compass,
   FileText,
+  Calendar,
+  ScrollText,
   LogOut,
   Plus,
   X,
@@ -73,7 +75,9 @@ export const Navbar: React.FC = () => {
     { id: 'characters', label: 'Personaggi', icon: Users },
     { id: 'monsters', label: 'Bestiario', icon: Shield },
     { id: 'inventory', label: 'Loot & Inventario', icon: Briefcase },
-    { id: 'notes', label: 'Note & Log', icon: FileText },
+    { id: 'events', label: 'Eventi', icon: Calendar },
+    { id: 'logs', label: 'Log', icon: ScrollText },
+    { id: 'notes', label: 'Note', icon: FileText },
   ];
 
   return (

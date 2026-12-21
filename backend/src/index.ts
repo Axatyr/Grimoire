@@ -18,6 +18,9 @@ import { locationRouter } from './routes/location.routes.js';
 import { questRouter } from './routes/quest.routes.js';
 import { storyRouter } from './routes/story.routes.js';
 import { noteRouter } from './routes/note.routes.js';
+import { eventRouter } from './routes/event.routes.js';
+import { logRouter } from './routes/log.routes.js';
+import { tagRouter } from './routes/tag.routes.js';
 import { imageRouter } from './routes/image.routes.js';
 import { searchRouter } from './routes/search.routes.js';
 
@@ -61,6 +64,9 @@ app.use('/api/locations', locationRouter);
 app.use('/api/quests', questRouter);
 app.use('/api/story', storyRouter);
 app.use('/api/notes', noteRouter);
+app.use('/api/events', eventRouter);
+app.use('/api/logs', logRouter);
+app.use('/api/tags', tagRouter);
 app.use('/api/images', imageRouter);
 app.use('/api/search', searchRouter);
 

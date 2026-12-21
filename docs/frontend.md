@@ -22,7 +22,9 @@ Entry point: `frontend/src/main.tsx` → `App.tsx`. Built with React 19.3, Vite 
   - `LocationsTab.tsx` (hierarchical atlas)
   - `QuestsTab.tsx` (quests)
   - `StoryTree.tsx` (visual branching story graph)
-  - `NotesTab.tsx` (notes & logs)
+  - `EventsTab.tsx` (campaign timeline events, visibility, live share)
+  - `LogsTab.tsx` (session logs)
+  - `NotesTab.tsx` (notes)
 - **Shared UI & Realtime**:
   - `CustomPropertiesEditor.tsx` (key/value pairs with `isSecret` flag)
   - `ShareModal.tsx` (broadcast handout to all or a specific player)

@@ -11,6 +11,8 @@ import { MonstersTab } from './components/MonstersTab';
 import { QuestsTab } from './components/QuestsTab';
 import { LocationsTab } from './components/LocationsTab';
 import { NotesTab } from './components/NotesTab';
+import { EventsTab } from './components/EventsTab';
+import { LogsTab } from './components/LogsTab';
 import { apiFetch } from './services/api';
 import { Plus, BookOpen, X, LogIn } from 'lucide-react';
 
@@ -244,6 +246,8 @@ const MainContent: React.FC = () => {
             {activeTab === 'monsters' && <MonstersTab />}
             {activeTab === 'quests' && <QuestsTab />}
             {activeTab === 'locations' && <LocationsTab />}
+            {activeTab === 'events' && <EventsTab />}
+            {activeTab === 'logs' && <LogsTab />}
             {activeTab === 'notes' && <NotesTab />}
           </>
         )}

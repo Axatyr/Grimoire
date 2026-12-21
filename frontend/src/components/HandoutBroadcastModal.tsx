@@ -143,6 +143,19 @@ export const HandoutBroadcastModal: React.FC = () => {
           </div>
         )}
 
+        {type === 'EVENT' && (
+          <div style={{ background: 'rgba(10, 14, 24, 0.9)', padding: '20px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-gold)' }}>
+            <h3 style={{ fontSize: '1.4rem', color: 'var(--accent-gold)', marginBottom: '8px' }}>{payload.title}</h3>
+            <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '12px' }}>
+              {payload.dateInGame && <span>📅 {payload.dateInGame}</span>}
+              {payload.importance && <span style={{ marginLeft: '12px' }}>• Importanza: {payload.importance}</span>}
+            </div>
+            <div style={{ color: 'var(--text-main)', fontSize: '0.95rem', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>
+              {payload.description || 'Nessuna descrizione.'}
+            </div>
+          </div>
+        )}
+
         <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end' }}>
           <button onClick={dismissHandout} className="grimoire-btn grimoire-btn-primary">
             Chiudi Handout
