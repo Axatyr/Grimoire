@@ -13,7 +13,7 @@ export const monsterSchema = z.object({
   type: z.string().optional(),
   hp: z.number().int().default(10),
   ac: z.number().int().default(10),
-  stats: z.record(z.any()).optional(),
+  stats: z.record(z.string(), z.any()).optional(),
   actions: z.any().optional(),
   description: z.string().optional(),
   imageUrl: z.string().optional().nullable(),

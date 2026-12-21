@@ -14,7 +14,7 @@ export const itemSchema = z.object({
   type: z.string().optional(),
   value: z.string().optional(),
   weight: z.number().optional().nullable(),
-  properties: z.record(z.any()).optional(),
+  properties: z.record(z.string(), z.any()).optional(),
   customProperties: z.array(z.object({
     id: z.string().optional(),
     key: z.string(),

@@ -20,7 +20,7 @@ export const characterSchema = z.object({
   hpMax: z.number().int().default(10),
   hpCurrent: z.number().int().default(10),
   ac: z.number().int().default(10),
-  stats: z.record(z.any()).optional(),
+  stats: z.record(z.string(), z.any()).optional(),
   customProperties: z.array(z.object({
     id: z.string().optional(),
     key: z.string(),

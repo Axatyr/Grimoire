@@ -7,7 +7,7 @@ export const errorHandler = (err: any, req: Request, res: Response, next: NextFu
   if (err instanceof ZodError) {
     res.status(400).json({
       error: 'Validation error',
-      details: err.errors.map(e => ({ path: e.path.join('.'), message: e.message }))
+      details: err.issues.map(e => ({ path: e.path.join('.'), message: e.message }))
     });
     return;
   }
